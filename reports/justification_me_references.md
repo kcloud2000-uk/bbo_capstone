@@ -1,0 +1,15 @@
+## References
+- Ament, S., Daulton, S., Eriksson, D., Balandat, M. & Bakshy, E. (2023). Unexpected improvements to expected improvement for Bayesian optimization. *NeurIPS*. [arXiv:2310.20708](https://arxiv.org/abs/2310.20708)
+- Balandat, M., Karrer, B., Jiang, D. R., Daulton, S., Letham, B., Wilson, A. G. & Bakshy, E. (2020). BoTorch: a framework for efficient Monte-Carlo Bayesian optimization. *NeurIPS*. [arXiv:1910.06403](https://arxiv.org/abs/1910.06403)
+- Cowen-Rivers, A. I. et al. (2022). HEBO: pushing the limits of sample-efficient hyper-parameter optimisation. *JAIR* 74. [arXiv:2012.03826](https://arxiv.org/abs/2012.03826)
+- Eriksson, D. & Jankowiak, M. (2021). High-dimensional Bayesian optimization with sparse axis-aligned subspaces. *UAI*. [arXiv:2103.00349](https://arxiv.org/abs/2103.00349)
+- Eriksson, D., Pearce, M., Gardner, J., Turner, R. D. & Poloczek, M. (2019). Scalable global optimization via local Bayesian optimization. *NeurIPS*. [arXiv:1910.01739](https://arxiv.org/abs/1910.01739)
+- Frazier, P. I., Powell, W. B. & Dayanik, S. (2008). A knowledge-gradient policy for sequential information collection. *SIAM Journal on Control and Optimization* 47(5).
+- Gardner, J. R., Pleiss, G., Bindel, D., Weinberger, K. Q. & Wilson, A. G. (2018). GPyTorch: blackbox matrix-matrix Gaussian process inference with GPU acceleration. *NeurIPS*. [arXiv:1809.11165](https://arxiv.org/abs/1809.11165)
+- Hvarfner, C., Hellsten, E. O. & Nardi, L. (2024). Vanilla Bayesian optimization performs great in high dimensions. *ICML*. [arXiv:2402.02229](https://arxiv.org/abs/2402.02229)
+- Jones, D. R., Schonlau, M. & Welch, W. J. (1998). Efficient global optimization of expensive black-box functions. *Journal of Global Optimization* 13.
+- Rasmussen, C. E. & Williams, C. K. I. (2006). *Gaussian Processes for Machine Learning*. MIT Press. [gaussianprocess.org/gpml](http://gaussianprocess.org/gpml/)
+- Ru, B., Alvi, A. S., Nguyen, V., Osborne, M. A. & Roberts, S. J. (2020). Bayesian optimisation over multiple continuous and categorical inputs. *ICML*. [arXiv:1906.08878](https://arxiv.org/abs/1906.08878)
+- Snoek, J., Swersky, K., Zemel, R. & Adams, R. P. (2014). Input warping for Bayesian optimization of non-stationary functions. *ICML*. [arXiv:1402.0929](https://arxiv.org/abs/1402.0929)
+- Srinivas, N., Krause, A., Kakade, S. & Seeger, M. (2010). Gaussian process optimization in the bandit setting: no regret and experimental design. *ICML*. [arXiv:0912.3995](https://arxiv.org/abs/0912.3995)
+- Turner, R. et al. (2021). Bayesian optimization is superior to random search for machine learning hyperparameter tuning: analysis of the black-box optimization challenge 2020. [arXiv:2104.10201](https://arxiv.org/abs/2104.10201)
