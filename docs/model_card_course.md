@@ -1,6 +1,6 @@
 # Model card: per-function Bayesian optimisation with frozen settings and pre-registered triggers
 
-Status: Draft, as of week 10 of 13 (week 10 planned and its submission sheet final; no week-10 readings yet); course framework. The DeepMind-layout collection file is `docs/model_card_draft.md` (published with the final release); the user will choose which to keep.
+Status: Draft, as of week 11 of 13 (week 11 planned and its submission sheet final; readings up to week 10); course framework. The DeepMind-layout collection file is `docs/model_card_draft.md` (published with the final release); the user will choose which to keep.
 
 The data is described in [datasheet.md](datasheet.md) and not repeated here. Figures are copied from the files linked beside them, except the marked differences in the performance table.
 
@@ -30,7 +30,7 @@ A person reviews every weekly plan and submits from a generated sheet ([ADR 0001
 - Treating the best reading as an estimate of the global optimum. It is the best point found, not a bound.
 - Moving the frozen settings to a new function without re-checking them. Each was checked against one function's readings (`reports/week_07_hpo/` (published with the final release)).
 
-## 3. Details: the strategy across the ten rounds
+## 3. Details: the strategy across the eleven rounds
 
 ### 3.1 Phases
 
@@ -43,21 +43,24 @@ A person reviews every weekly plan and submits from a generated sheet ([ADR 0001
 | 7 (lost week) | All eight week-7 queries were proposals, not the agreed overrides, and are recorded `--not-as-agreed`. Tests were re-judged by simulation and re-timed | The sheet's "replaces" column was read as the query to submit; it was removed | `reports/week_07_results/README.md` (published with the final release) |
 | 8–9 | Hand-set settings frozen with triggers (ADR 0002); optimiser run one restart at a time; F5 on Matérn-5/2 with a noise hold; F8 without a noise prior at side 0.4; F7's rival x3-log GP leads and plans; F3's week-13 rule changed; F4's four-view mixture | Weekly re-selection of settings by a fit score lost in simulation; each change was written before the reading it affects | `reports/week_08_results/README.md` (published with the final release), `reports/week_09_results/README.md` (published with the final release) |
 | 10 | No change: pre-registered side halvings (F3, F7) and two scheduled overrides (F1, F4); see below | No reviewed plan change | `reports/week_10_reflection.md` (published with the final release) |
+| 11 | Every GP fit now continues until its likelihood stops improving (W11-D9); pre-registered side halvings (F5, F6); two scheduled overrides (F1, F4); F6's replicate | F3's week-11 fit had stopped 5.74 log units short; 1 of 80 planner fits was affected, and no submitted query | `reports/week_10_results/README.md` (published with the final release), `reports/week_11_reflection.md` (published with the final release) |
 
-**Round 10 (planned; the queries are those on `reports/week_10_submission.md` (published with the final release); no readings yet).** The eight week-9 reviews found no plan change and no trigger fired (`reports/week_10_decisions/README.md` (published with the final release)). Six queries are planner proposals: F2 global LogNEI; F3, F5, F6, F7 and F8 trust-region LogNEI. Two are scheduled overrides: F1's first refinement R1 (W10-D1; no detection at P2) and F4's four-view mixture pick (W10-D4; planner weight 0.9999). Rules that moved, all pre-registered: F3's side halves 0.8 to 0.4 and F7's 0.6 to 0.3 after two counted misses; F6's side stays 0.2; F7's x3-log GP keeps the lead (1.61 nats) and plans. The only trigger on the fact sheet is `f5-noise-held`, which fired in week 8 and holds weeks 9 to 12 (`reports/week_10_reflection.md` (published with the final release)).
+**Round 10 (read).** The eight week-9 reviews found no plan change and no trigger fired (`reports/week_10_decisions/README.md` (published with the final release)). Six queries are planner proposals: F2 global LogNEI; F3, F5, F6, F7 and F8 trust-region LogNEI. Two are scheduled overrides: F1's first refinement R1 (W10-D1; no detection at P2) and F4's four-view mixture pick (W10-D4; planner weight 0.9999). Rules that moved, all pre-registered: F3's side halves 0.8 to 0.4 and F7's 0.6 to 0.3 after two counted misses; F6's side stays 0.2; F7's x3-log GP keeps the lead (1.61 nats) and plans. The only trigger on the fact sheet is `f5-noise-held`, which fired in week 8 and holds weeks 9 to 12 (`reports/week_10_reflection.md` (published with the final release)). The readings set no new best, and every planner prediction was within 0.8 sd (z from −0.67 to +0.74). F1's R1 read 1.577, 3.5% below the source model, and F4's mixture pick read 0.535, its second-highest reading. The eight week-10 reviews found no plan change and no setting to re-tune, and one code fault: F3's model fit had stopped early (`reports/week_10_results/README.md` (published with the final release)).
+
+**Round 11 (planned; the queries are those on `reports/week_11_submission.md` (published with the final release); no readings yet).** Six queries are planner proposals: F2 global LogNEI (an exploratory pick); F3, F5, F7 and F8 trust-region LogNEI; F6 the scheduled replicate of its best reading, which decides its week-13 rule. Two are scheduled overrides: F1's second refinement R2 (W11-D1), which fixes the source centre for the week-12 hit, and F4's four-view mixture pick (W11-D4; planner weight 0.99995). Rules that moved, all pre-registered: F5's side halves 0.4 to 0.2 and F6's 0.2 to 0.1 after two consecutive misses; F3 and F7 carry one miss each; F7's x3-log GP keeps the lead (1.694 nats). The model-fit fix (W11-D9) moved only F3's query, and simulation shows no gain or loss from it worth tuning for (`reports/week_11_reflection.md` (published with the final release)).
 
 Why the freeze. In a paired simulation of weeks 8 to 13, re-selecting settings by leave-one-out each week lost about 1,056 yield on F5 and lost on F8, and re-selecting by forward replay changed a setting about twice per run and later undid 9 to 42 percent of its changes. The cost: settings worth a little more, such as F6's shorter lengthscales, are given up ([ADR 0002](adr/0002-freeze-hand-set-settings-with-pre-registered-triggers.md); `reports/week_07_hpo/policy.md` (published with the final release)). The submission-sheet process (ADR 0001): `bbo.submission` generates `reports/week_NN_submission.md` from the proposals plus agreed overrides; `bbo.record` refuses a query that differs from the sheet unless given `--not-as-agreed`.
 
 ### 3.2 Each function's path
 
-- **F1 (2D).** Source model, not a GP. Week 1's fitted centre read 1.997, five times the prediction. Week 6's second source read 0.998. Weeks 8 and 9 probed ground that could hide a narrower source; both readings were negative (−1.35e-29, −9.35e-22), so there is no detection at 100 times the known field (`reports/week_09_results/F1.md` (published with the final release)).
+- **F1 (2D).** Source model, not a GP. Week 1's fitted centre read 1.997, five times the prediction. Week 6's second source read 0.998. Weeks 8 and 9 probed ground that could hide a narrower source; both readings were negative (−1.35e-29, −9.35e-22), so there is no detection at 100 times the known field (`reports/week_09_results/F1.md` (published with the final release)). The first refinement next to the known source read 1.577 in week 10; the second follows in week 11 and the solved centre in week 12 (`reports/week_10_results/F1.md` (published with the final release)).
 - **F2 (2D).** Noisy ridge. RBF over-predicted in 5 of 6 weeks, so Matérn-5/2 with a 0.05 noise floor. The week-8 replicate differed (0.626055 against 0.597095), so noise is fresh and week 13 takes the highest-mean observed point.
-- **F3 (3D).** Winsorised outputs, RBF, trust region. Week 8 missed by z −2.55; the ridge is lopsided. Week 13 changed from LCB to the highest-mean observed point (W09-D3), its one setting change.
-- **F4 (4D).** A sharp peak (0.6924) with no neighbours within 0.23. The planner GP is overridden each week by a four-view mixture (the week-6 replicate repeated to every digit); readings 0.023 apart differ by 0.25.
-- **F5 (4D).** Log yield. Matérn-5/2 from week 8, RBF as a shadow fit. The week-8 replicate repeated 8662.405 bit for bit, so noise is held at sd 0.05 in weeks 9 to 12.
+- **F3 (3D).** Winsorised outputs, RBF, trust region. Week 8 missed by z −2.55; the ridge is lopsided. Week 13 changed from LCB to the highest-mean observed point (W09-D3), its one setting change. Its week-11 fit had stopped early and was the reason for the model-fit fix (W11-D9).
+- **F4 (4D).** A sharp peak (0.6924) with no neighbours within 0.23. The planner GP is overridden each week by a four-view mixture (the week-6 replicate repeated to every digit); readings 0.023 apart differ by 0.25. Week 10's mixture pick read 0.535, the second-highest reading; the mixture now gives the planner GP nearly all the weight.
+- **F5 (4D).** Log yield. Matérn-5/2 from week 8, RBF as a shadow fit. The week-8 replicate repeated 8662.405 bit for bit, so noise is held at sd 0.05 in weeks 9 to 12. The steps away from the best in weeks 9 and 10 read lower (7362 and 7695).
 - **F6 (5D).** Matérn-5/2, trust region. The planner is over-optimistic at its boldest picks (z −2.92 and −2.19 in weeks 7 and 8; mean z −0.65 over nine weeks). A week-11 replicate decides the week-13 rule.
-- **F7 (6D).** Log outputs. A rival GP with a log warp on x3 (ε 0.1) planned from week 9 by a pre-registered running score; it leads by 1.61 nats. The data support a concave warp, not log in particular (`reports/week_08_results/F7_x3_log.md` (published with the final release)). Three local queries in a row have not beaten the best.
-- **F8 (8D).** Matérn-5/2, noise prior dropped and side 0.4 from week 8 (exit if two readings fall more than 2 sd below prediction; earliest week 12). Best 9.972 in week 8. Week 13 is a refinement, not a final recommendation.
+- **F7 (6D).** Log outputs. A rival GP with a log warp on x3 (ε 0.1) planned from week 9 by a pre-registered running score; it leads by 1.694 nats after week 10. The data support a concave warp, not log in particular (`reports/week_08_results/F7_x3_log.md` (published with the final release)). Four local queries have not beaten the best.
+- **F8 (8D).** Matérn-5/2, noise prior dropped and side 0.4 from week 8 (exit if two readings fall more than 2 sd below prediction; earliest week 13, since week 10's was not low). Best 9.972 in week 8. Week 13 is a refinement, not a final recommendation.
 
 Each function's hand-set settings and safe ranges are in `docs/model_card_draft.md` (published with the final release) §2 to §9, written at week 7 and partly out of date.
 
@@ -70,20 +73,20 @@ Each function's hand-set settings and safe ranges are in `docs/model_card_draft.
 - **F7's running score** (nats) of the two GPs, which decides which one plans.
 - **Leave-one-out** (Spearman, log density) only as a diagnostic. It cannot rank settings, and it disagrees with simulated outcomes for F5 and F8.
 
-| Fn | Initial best | Current best (week) | Improvement* | z of the week-9 reading |
+| Fn | Initial best | Current best (week) | Improvement* | z of the week-10 reading |
 |---|---|---|---|---|
-| F1 | 7.7e-16 | 1.997 (1) | a source found | none: known field 1.69e-20 against −9.35e-22 read |
-| F2 | 0.611 | 0.6288 (1) | +0.018 | −0.89 |
-| F3 | −0.035 | −0.00129 (5) | +0.034 | +0.48 |
-| F4 | −4.03 | 0.6924 (1; repeated week 6) | +4.72 | −0.12 |
-| F5 | 1089 | 8662.4 (4; repeated week 8) | +7,573 | −0.89 (log scale) |
-| F6 | −0.714 | −0.1492 (4) | +0.565 | −0.26 |
-| F7 | 1.365 | 3.133 (5) | +1.768 | −0.25 (x3-log GP) |
-| F8 | 9.60 | 9.972 (8) | +0.372 | +0.21 |
+| F1 | 7.7e-16 | 1.997 (1) | a source found | none (no sd): 1.577 read against 1.633 predicted |
+| F2 | 0.611 | 0.6288 (1) | +0.018 | +0.32 |
+| F3 | −0.035 | −0.00129 (5) | +0.034 | −0.40 |
+| F4 | −4.03 | 0.6924 (1; repeated week 6) | +4.72 | +0.60 |
+| F5 | 1089 | 8662.4 (4; repeated week 8) | +7,573 | +0.17 (log scale) |
+| F6 | −0.714 | −0.1492 (4) | +0.565 | +0.74 |
+| F7 | 1.365 | 3.133 (5) | +1.768 | −0.11 (x3-log GP) |
+| F8 | 9.60 | 9.972 (8) | +0.372 | −0.67 |
 
-*Difference of the rounded figures in [datasheet.md](datasheet.md) §2; z from `reports/week_09_results/README.md` (published with the final release). F3 and F6 are negated costs.
+*Difference of the rounded figures in [datasheet.md](datasheet.md) §2; z from `reports/week_10_results/README.md` (published with the final release) and the week-11 fact sheet. F3 and F6 are negated costs.
 
-**What the table says.** No function set a new best in week 9, and no planner prediction missed by 2 sd. F1, F2 and F4 have not improved since week 1. Earlier weeks were less calibrated: F3 missed at z −2.55 in week 8, and F6 missed two weeks in a row. Over the first 28 weekly scores z had an RMS of 1.04 ([justification.md](justification.md) §1).
+**What the table says.** No function set a new best in weeks 9 or 10, and no planner prediction missed by 2 sd in either week. F1, F2 and F4 have not improved since week 1. Earlier weeks were less calibrated: F3 missed at z −2.55 in week 8, and F6 missed two weeks in a row. Over the first 28 weekly scores z had an RMS of 1.04 ([justification.md](justification.md) §1).
 
 **What cannot be measured.** The true optimum of each function is unknown, so no regret, and no "percent of optimum", can be stated. Any headroom, such as F8's 0.011 to 0.11, is a model estimate. Week 13's value is not yet read.
 
@@ -135,7 +138,7 @@ The course headings and the DeepMind headings used in `docs/model_card_draft.md`
 |---|---|
 | 1. Overview (name, type, version) | Model Information |
 | 2. Intended use (suits, avoid) | Intended Usage and Limitations: Benefit and Intended Usage, Acceptable Usage |
-| 3. Details: the strategy across the ten rounds | Model Information (techniques); Implementation and Sustainability (libraries, scripts, run times); Model Data (by link to the datasheet) |
+| 3. Details: the strategy across the eleven rounds | Model Information (techniques); Implementation and Sustainability (libraries, scripts, run times); Model Data (by link to the datasheet) |
 | 4. Performance | Evaluation |
 | 5. Assumptions and limitations | Intended Usage and Limitations: Known Limitations |
 | 6. Ethical considerations | Ethics and Content Safety: Risks and Mitigations |

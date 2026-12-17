@@ -2,7 +2,7 @@
 
 BBO stands for black-box optimisation. This project maximises eight hidden functions with one query per function per week for 13 weeks. Its method draws on team write-ups from the [NeurIPS 2020 Black-Box Optimisation challenge](docs/references.md#neurips-2020-black-box-optimisation-challenge-write-ups); the eight functions themselves do not come from that challenge.
 
-**Status:** week 10 of 13 is recorded. Code, data and weekly reports are in the final release; the re-run is checked at v1.0.
+**Status:** week 11 of 13 is planned, and readings up to week 10 are recorded. The documents are updated here every week (tags `release-N-week-W`, such as `release-2-week-11`). Code, data and weekly reports are in the final release; the re-run is checked at v1.0.
 
 The file `.publish-record.json` is bookkeeping from publishing, not part of the project: it lists the files copied from the working repository and the commit they came from.
 
@@ -10,7 +10,7 @@ The file `.publish-record.json` is bookkeeping from publishing, not part of the 
 
 - **Model card:** [docs/model_card_course.md](docs/model_card_course.md), what the approach is for, how it performed and where it falls short.
 - **Data sheet:** [docs/datasheet.md](docs/datasheet.md), where the data came from, what it holds and how it was prepared.
-- **Hand-written notes:** the reflections written in my own words, listed in the reading guide below and on their own here: [justification](reports/justification_me.md) (with its [references](reports/justification_me_references.md)), [week 3 Q&A](reports/week_03_qa_me.md), [week 4 Q&A](reports/week_04_qa_me.md), `reports/week_04_hyperparameters_me.md` (published with the final release), [week 5 project reflection](reports/week_05_project_reflection_me.md), `reports/week_05_qa_me.md` (published with the final release), [week 6 Q&A](reports/week_06_qa_me.md), [week 7 hyperparameters](reports/week_07_hyperparameters_me.md), [week 8 hyperparameters](reports/week_08_hyperparameters_me.md), [week 8 Q&A](reports/week_08_qa_me.md), `reports/week_09_qa_me.md` (published with the final release), [week 10 Q&A](reports/week_10_qa_me.md).
+- **Hand-written notes:** the reflections written in my own words, listed in the reading guide below and on their own here: [justification](reports/justification_me.md) (with its [references](reports/justification_me_references.md)), [week 3 Q&A](reports/week_03_qa_me.md), [week 4 Q&A](reports/week_04_qa_me.md), `reports/week_04_hyperparameters_me.md` (published with the final release), [week 5 project reflection](reports/week_05_project_reflection_me.md), `reports/week_05_qa_me.md` (published with the final release), [week 6 Q&A](reports/week_06_qa_me.md), [week 7 hyperparameters](reports/week_07_hyperparameters_me.md), [week 8 hyperparameters](reports/week_08_hyperparameters_me.md), [week 8 Q&A](reports/week_08_qa_me.md), `reports/week_09_qa_me.md` (published with the final release), [week 10 Q&A](reports/week_10_qa_me.md), `reports/week_11_qa_me.md` (published with the final release).
 
 ## Reading guide
 
@@ -28,7 +28,7 @@ Start with the model card and the data sheet. [The eight functions](docs/functio
 | 8 | `reports/week_08_reflection.md` (published with the final release), `reports/week_08_submission.md` (published with the final release) | [hyperparameters](reports/week_08_hyperparameters_me.md), [Q&A](reports/week_08_qa_me.md) |
 | 9 | `reports/week_09_reflection.md` (published with the final release), `reports/week_09_submission.md` (published with the final release) | `reports/week_09_qa_me.md` (published with the final release) |
 | 10 | `reports/week_10_reflection.md` (published with the final release), `reports/week_10_submission.md` (published with the final release) | [Q&A](reports/week_10_qa_me.md) |
-| 11 | to come | to come |
+| 11 | `reports/week_11_reflection.md` (published with the final release), `reports/week_11_submission.md` (published with the final release) | `reports/week_11_qa_me.md` (published with the final release) |
 | 12 | to come | to come |
 | 13 | to come | to come |
 

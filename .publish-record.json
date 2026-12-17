@@ -22,6 +22,7 @@
     "reports/week_08_qa_me.md",
     "reports/week_10_qa_me.md"
   ],
-  "source_commit": "a8f4e43d6a9b692a0dd792e4b4a5513fa3d27786",
+  "release": "release-2-week-11",
+  "source_commit": "a44812063990ffe50d25d136692de34f89ed0e8f",
   "stage": "release-1"
 }
